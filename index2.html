@@ -1,0 +1,1738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government College of Engineering & Textile Technology, Serampore</title>
+    <meta name="description" content="GCETTS Serampore - Centre of Excellence in Technical Education since 1908. Textile Technology, Computer Science, IT, and Apparel Production Management programs.">
+    
+    <style>
+        /* CSS Variables for Brand Colors and Typography */
+        :root {
+            --primary-navy: #003366;
+            --secondary-gold: #D4AF37;
+            --accent-light-blue: #E6F3FF;
+            --text-dark: #2C2C2C;
+            --text-light: #666666;
+            --white: #FFFFFF;
+            --light-gray: #F8F9FA;
+            --border-color: #E0E0E0;
+            
+            /* Typography */
+            --font-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --font-body: Georgia, 'Times New Roman', serif;
+            
+            /* Font Sizes */
+            --fs-h1: clamp(2rem, 4vw, 3rem);
+            --fs-h2: clamp(1.5rem, 3vw, 2.25rem);
+            --fs-h3: clamp(1.25rem, 2.5vw, 1.75rem);
+            --fs-body: 1rem;
+            --fs-small: 0.875rem;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Layout */
+            --max-width: 1200px;
+            --border-radius: 8px;
+            --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--fs-body);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Skip Link for Accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: 8px;
+            text-decoration: none;
+            z-index: 1000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: var(--spacing-xs) 0;
+            font-size: var(--fs-small);
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .search-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .search-input {
+            padding: 0.25rem 0.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: var(--fs-small);
+        }
+
+        .search-btn {
+            background: var(--secondary-gold);
+            color: var(--primary-navy);
+            border: none;
+            padding: 0.25rem 0.5rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .logo-img {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-text h1 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--primary-navy);
+            margin-bottom: 0.25rem;
+        }
+
+        .logo-text p {
+            font-size: var(--fs-small);
+            color: var(--text-light);
+        }
+
+        /* Navigation Styles */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: var(--spacing-md);
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius);
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a:focus,
+        .nav-menu a.active {
+            background: var(--primary-navy);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-navy);
+        }
+
+        /* Main Content */
+        .main-content {
+            min-height: calc(100vh - 200px);
+        }
+
+        .page {
+            display: none;
+            padding: var(--spacing-lg) 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-navy) 0%, var(--accent-light-blue) 100%);
+            color: var(--white);
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: var(--fs-h1);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            margin-bottom: var(--spacing-lg);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: var(--spacing-sm);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-md);
+            background: var(--secondary-gold);
+            color: var(--primary-navy);
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid var(--secondary-gold);
+        }
+
+        .btn:hover,
+        .btn:focus {
+            background: transparent;
+            color: var(--secondary-gold);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover,
+        .btn-secondary:focus {
+            background: var(--white);
+            color: var(--primary-navy);
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin: var(--spacing-xl) 0;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-family: var(--font-heading);
+            color: var(--primary-navy);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: var(--spacing-xl) 0;
+        }
+
+        .section-alt {
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: var(--fs-h2);
+            color: var(--primary-navy);
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Faculty Grid */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .faculty-card {
+            text-align: center;
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .faculty-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--accent-light-blue);
+            margin: 0 auto var(--spacing-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary-navy);
+        }
+
+        /* Gallery Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: var(--accent-light-blue);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-navy);
+            font-size: 1.5rem;
+        }
+
+        /* Notice Board */
+        .notice-board {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: var(--spacing-lg);
+        }
+
+        .notice-item {
+            padding: var(--spacing-sm);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .notice-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+
+        .notice-date {
+            font-size: var(--fs-small);
+            color: var(--text-light);
+            margin-bottom: 0.25rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-navy);
+            color: var(--white);
+            padding: var(--spacing-xl) 0 var(--spacing-lg);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .footer h3 {
+            font-family: var(--font-heading);
+            color: var(--secondary-gold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .footer a {
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .footer a:hover,
+        .footer a:focus {
+            color: var(--secondary-gold);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: var(--fs-small);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                box-shadow: var(--shadow);
+                padding: var(--spacing-sm);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .header-top .container {
+                flex-direction: column;
+                gap: var(--spacing-xs);
+            }
+
+            .logo-text h1 {
+                font-size: 1rem;
+            }
+
+            .hero {
+                padding: var(--spacing-lg) 0;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Focus Styles for Accessibility */
+        *:focus {
+            outline: 2px solid var(--secondary-gold);
+            outline-offset: 2px;
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-navy: #000000;
+                --text-dark: #000000;
+                --border-color: #000000;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .header-top,
+            .mobile-menu-btn,
+            .search-container {
+                display: none;
+            }
+            
+            .page {
+                display: block !important;
+            }
+        }
+
+        /* Animation for smooth transitions */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip Link for Screen Readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Header -->
+    <header class="header" role="banner">
+        <!-- Top Bar -->
+        <div class="header-top">
+            <div class="container">
+                <div>📞 033-26621058, 3156 | ✉️ info@gcetts.ac.in</div>
+                <div class="search-container">
+                    <input type="search" class="search-input" placeholder="Search..." aria-label="Search website">
+                    <button class="search-btn" aria-label="Search">🔍</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav class="navbar container" role="navigation" aria-label="Main navigation">
+            <div class="logo">
+                <div class="logo-img" aria-hidden="true">GCETTS</div>
+                <div class="logo-text">
+                    <h1>GCETTS</h1>
+                    <p>Serampore • Est. 1908</p>
+                </div>
+            </div>
+
+            <button class="mobile-menu-btn" aria-expanded="false" aria-controls="nav-menu" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+
+            <ul class="nav-menu" id="nav-menu" role="menubar">
+                <li role="none"><a href="#" role="menuitem" class="nav-link active" data-page="home">Home</a></li>
+                <li role="none"><a href="#" role="menuitem" class="nav-link" data-page="institute">Institute</a></li>
+                <li role="none"><a href="#" role="menuitem" class="nav-link" data-page="departments">Departments</a></li>
+                <li role="none"><a href="#" role="menuitem" class="nav-link" data-page="faculty">Faculty</a></li>
+                <li role="none"><a href="#" role="menuitem" class="nav-link" data-page="notices">Notices</a></li>
+                <li role="none"><a href="#" role="menuitem" class="nav-link" data-page="gallery">Gallery</a></li>
+                <li role="none"><a href="#" role="menuitem" class="nav-link" data-page="research">Research</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Home Page -->
+        <div class="page active fade-in" id="home">
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="container">
+                    <h1 id="hero-title">Centre of Excellence in Technical Education</h1>
+                    <p>Nurturing industry-ready minds since 1908. Join our legacy of innovation in Textile Technology, Computer Science, Information Technology, and Apparel Production Management.</p>
+                    <div class="cta-buttons">
+                        <a href="#" class="btn" data-page="departments">Explore Departments</a>
+                        <a href="#" class="btn btn-secondary" data-page="institute">About Institute</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" aria-labelledby="quick-links-title">
+                <div class="container">
+                    <h2 id="quick-links-title" class="section-title">Quick Access</h2>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h3>🎓 Academic Programs</h3>
+                            <p>Explore our B.Tech programs in Textile Technology, Computer Science, Information Technology, and Apparel Production Management.</p>
+                            <a href="#" class="btn" data-page="departments">View Programs</a>
+                        </div>
+                        <div class="card">
+                            <h3>📢 Latest Notices</h3>
+                            <p>Stay updated with admissions, examinations, events, and important announcements from the institute.</p>
+                            <a href="#" class="btn" data-page="notices">View Notices</a>
+                        </div>
+                        <div class="card">
+                            <h3>🔬 Research & Innovation</h3>
+                            <p>Discover our research initiatives, publications, and collaborative projects with industry partners.</p>
+                            <a href="#" class="btn" data-page="research">Explore Research</a>
+                        </div>
+                        <div class="card">
+                            <h3>👨‍🏫 Faculty Profiles</h3>
+                            <p>Meet our experienced faculty members dedicated to excellence in teaching and research.</p>
+                            <a href="#" class="btn" data-page="faculty">Meet Faculty</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section section-alt" aria-labelledby="upcoming-events-title">
+                <div class="container">
+                    <h2 id="upcoming-events-title" class="section-title">Upcoming Events</h2>
+                    <div class="notice-board">
+                        <div class="notice-item">
+                            <div class="notice-date">August 15, 2025</div>
+                            <h3>Texatech 2025 - Annual Technical Festival</h3>
+                            <p>Join us for our flagship technical festival featuring competitions, workshops, and industry interactions.</p>
+                        </div>
+                        <div class="notice-item">
+                            <div class="notice-date">August 20, 2025</div>
+                            <h3>Industry Interaction Session</h3>
+                            <p>Representatives from leading textile and IT companies will share insights on career opportunities.</p>
+                        </div>
+                        <div class="notice-item">
+                            <div class="notice-date">September 5, 2025</div>
+                            <h3>Research Symposium</h3>
+                            <p>Faculty and students will present their latest research findings and innovations.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Institute Page -->
+        <div class="page fade-in" id="institute">
+            <section class="section">
+                <div class="container">
+                    <h1 class="section-title">About Our Institute</h1>
+                    
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h2>Principal's Message</h2>
+                            <blockquote style="font-style: italic; margin: 1rem 0; padding: 1rem; background: var(--accent-light-blue); border-left: 4px solid var(--primary-navy);">
+                                "The purpose of education is to make good human beings with skill and expertise. Enlightened human beings can be created by teachers."
+                                <footer style="margin-top: 0.5rem; font-weight: bold;">— Dr. A.P.J. Abdul Kalam</footer>
+                            </blockquote>
+                            <p>This philosophy guides our commitment to nurturing not just skilled professionals, but responsible citizens who contribute meaningfully to society.</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h2>Our Heritage</h2>
+                            <p><strong>Established:</strong> November 30, 1908</p>
+                            <p>Our journey began over a century ago with the establishment of a technical institution dedicated to textile education. From humble beginnings as a certificate-granting institution, we have evolved into a premier engineering college offering B.Tech programs across multiple disciplines.</p>
+                            <p>This rich heritage of technical education excellence continues to inspire our mission of creating industry-ready professionals.</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Vision & Mission</h2>
+                        
+                        <div class="cards-grid">
+                            <div class="card">
+                                <h3>🎯 Vision Statement</h3>
+                                <p style="font-size: 1.125rem; font-weight: 500; color: var(--primary-navy);">
+                                    "To be a Centre of Excellence in Technical Education, fostering innovation, research, and holistic development of students to meet global challenges."
+                                </p>
+                            </div>
+                            
+                            <div class="card">
+                                <h3>🚀 Mission Pillars</h3>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li style="margin-bottom: 1rem;">
+                                        <strong>🤝 Social Responsibility:</strong> Developing ethical professionals committed to societal welfare
+                                    </li>
+                                    <li style="margin-bottom: 1rem;">
+                                        <strong>🏭 Industry Alignment:</strong> Ensuring curriculum relevance through industry partnerships
+                                    </li>
+                                    <li style="margin-bottom: 1rem;">
+                                        <strong>💡 Entrepreneurship:</strong> Fostering innovation and startup culture among students
+                                    </li>
+                                    <li>
+                                        <strong>🌍 Global Outlook:</strong> Preparing students for international opportunities and challenges
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Accreditation & Recognition</h2>
+                        <div class="card">
+                            <p>Government College of Engineering & Textile Technology, Serampore is:</p>
+                            <ul style="margin-top: 1rem;">
+                                <li>Approved by All India Council for Technical Education (AICTE)</li>
+                                <li>Affiliated to West Bengal University of Technology (WBUT)</li>
+                                <li>Recognized by Government of West Bengal</li>
+                                <li>Member of various professional bodies and industry associations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Departments Page -->
+        <div class="page fade-in" id="departments">
+            <section class="section">
+                <div class="container">
+                    <h1 class="section-title">Academic Departments</h1>
+                    <p style="text-align: center; margin-bottom: 3rem; font-size: 1.125rem;">Explore our four specialized departments offering cutting-edge B.Tech programs</p>
+                    
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h2>🧵 Textile Technology</h2>
+                            <p><strong>Founded:</strong> 1908 (Original Department)</p>
+                            <p><strong>Degree:</strong> B.Tech in Textile Technology</p>
+                            <h3>Program Highlights:</h3>
+                            <ul>
+                                <li>Fiber science and yarn manufacturing</li>
+                                <li>Fabric production and finishing techniques</li>
+                                <li>Quality control and testing laboratories</li>
+                                <li>Sustainable textile practices</li>
+                                <li>Industry internships with leading textile companies</li>
+                            </ul>
+                            <p><strong>Career Opportunities:</strong> Textile mills, fashion industry, research institutions, quality control, textile machinery companies</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>💻 Computer Science & Engineering</h2>
+                            <p><strong>Founded:</strong> 1995</p>
+                            <p><strong>Degree:</strong> B.Tech in Computer Science & Engineering</p>
+                            <h3>Program Highlights:</h3>
+                            <ul>
+                                <li>Data Structures and Algorithms</li>
+                                <li>Artificial Intelligence and Machine Learning labs</li>
+                                <li>Software Engineering and Development</li>
+                                <li>Database Management Systems</li>
+                                <li>Industry collaboration projects</li>
+                            </ul>
+                            <p><strong>Career Opportunities:</strong> Software development, IT consulting, data science, cybersecurity, research and development</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>🌐 Information Technology</h2>
+                            <p><strong>Founded:</strong> 2001</p>
+                            <p><strong>Degree:</strong> B.Tech in Information Technology</p>
+                            <h3>Program Highlights:</h3>
+                            <ul>
+                                <li>Network administration and security</li>
+                                <li>Web development and mobile applications</li>
+                                <li>Cloud computing and distributed systems</li>
+                                <li>Data analytics and visualization</li>
+                                <li>Industry-sponsored capstone projects</li>
+                            </ul>
+                            <p><strong>Career Opportunities:</strong> IT services, system administration, web development, network security, cloud architecture</p>
+                        </div>
+
+                        <div class="card">
+                            <h2>👔 Apparel Production Management</h2>
+                            <p><strong>Founded:</strong> 2003</p>
+                            <p><strong>Degree:</strong> B.Tech in Apparel Production Management</p>
+                            <h3>Program Highlights:</h3>
+                            <ul>
+                                <li>Garment design and pattern making</li>
+                                <li>Production planning and quality management</li>
+                                <li>Fashion merchandising and retail management</li>
+                                <li>Apparel manufacturing technology</li>
+                                <li>Internships with garment manufacturing units</li>
+                            </ul>
+                            <p><strong>Career Opportunities:</strong> Garment industry, fashion design, production management, quality assurance, export houses</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Admission Information</h2>
+                        <div class="card">
+                            <p><strong>Eligibility:</strong> 10+2 with Physics, Chemistry, and Mathematics</p>
+                            <p><strong>Entrance:</strong> WBJEE (West Bengal Joint Entrance Examination)</p>
+                            <p><strong>Duration:</strong> 4 years (8 semesters)</p>
+                            <p><strong>Intake:</strong> Varies by department (typically 60 students per department)</p>
+                            <p>For detailed admission procedures and important dates, please refer to our official notices and the WBJEE counseling schedule.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Faculty Page -->
+        <div class="page fade-in" id="faculty">
+            <section class="section">
+                <div class="container">
+                    <h1 class="section-title">Our Faculty</h1>
+                    <p style="text-align: center; margin-bottom: 3rem;">Meet our dedicated faculty members committed to excellence in teaching and research</p>
+                    
+                    <div class="faculty-grid">
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👨‍🎓</div>
+                            <h3>Dr. Rajesh Kumar</h3>
+                            <p><strong>Principal & Professor</strong></p>
+                            <p>Textile Technology</p>
+                            <p>Ph.D. in Textile Engineering, 25+ years experience</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👩‍🏫</div>
+                            <h3>Prof. Anita Sharma</h3>
+                            <p><strong>Professor & Head</strong></p>
+                            <p>Computer Science & Engineering</p>
+                            <p>Ph.D. in Computer Science, AI/ML specialist</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👨‍💼</div>
+                            <h3>Dr. Sunil Ghosh</h3>
+                            <p><strong>Associate Professor</strong></p>
+                            <p>Information Technology</p>
+                            <p>Ph.D. in Information Systems, Network Security expert</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👩‍🔬</div>
+                            <h3>Dr. Priya Banerjee</h3>
+                            <p><strong>Professor & Head</strong></p>
+                            <p>Apparel Production Management</p>
+                            <p>Ph.D. in Fashion Technology, Industry consultant</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👨‍🔬</div>
+                            <h3>Dr. Amit Das</h3>
+                            <p><strong>Associate Professor</strong></p>
+                            <p>Textile Technology</p>
+                            <p>Ph.D. in Fiber Science, Sustainable textiles researcher</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👩‍💻</div>
+                            <h3>Prof. Sneha Roy</h3>
+                            <p><strong>Assistant Professor</strong></p>
+                            <p>Computer Science & Engineering</p>
+                            <p>M.Tech in Software Engineering, Full-stack developer</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👨‍💻</div>
+                            <h3>Dr. Vikash Singh</h3>
+                            <p><strong>Assistant Professor</strong></p>
+                            <p>Information Technology</p>
+                            <p>Ph.D. in Data Science, Machine Learning researcher</p>
+                        </div>
+
+                        <div class="faculty-card">
+                            <div class="faculty-photo">👩‍🎨</div>
+                            <h3>Prof. Ritu Agarwal</h3>
+                            <p><strong>Assistant Professor</strong></p>
+                            <p>Apparel Production Management</p>
+                            <p>M.Des in Fashion Design, Industry experience 10+ years</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Faculty Achievements</h2>
+                        <div class="cards-grid">
+                            <div class="card">
+                                <h3>📚 Research Publications</h3>
+                                <p>Our faculty have published over 200 research papers in international journals and conferences in the last five years.</p>
+                            </div>
+                            <div class="card">
+                                <h3>🏆 Awards & Recognition</h3>
+                                <p>Multiple faculty members have received state and national awards for excellence in teaching and research.</p>
+                            </div>
+                            <div class="card">
+                                <h3>🤝 Industry Collaboration</h3>
+                                <p>Active partnerships with leading companies for consultancy, training, and collaborative research projects.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Notices Page -->
+        <div class="page fade-in" id="notices">
+            <section class="section">
+                <div class="container">
+                    <h1 class="section-title">Notices, Tenders & Grievances</h1>
+                    
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h2>📢 Latest Notices</h2>
+                            <div class="notice-board">
+                                <div class="notice-item">
+                                    <div class="notice-date">August 1, 2025</div>
+                                    <h3>Admission Notice for Academic Year 2025-26</h3>
+                                    <p>Online application process for B.Tech programs begins August 15, 2025.</p>
+                                    <a href="#" class="btn">Download PDF</a>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">July 28, 2025</div>
+                                    <h3>Semester Examination Schedule</h3>
+                                    <p>End-semester examinations for all departments - detailed schedule released.</p>
+                                    <a href="#" class="btn">View Schedule</a>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">July 25, 2025</div>
+                                    <h3>Industry Interaction Session</h3>
+                                    <p>Representatives from TCS, Infosys, and leading textile companies visit scheduled.</p>
+                                    <a href="#" class="btn">Register Now</a>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">July 20, 2025</div>
+                                    <h3>Texatech 2025 Registration Open</h3>
+                                    <p>Annual technical festival registration now open for all students.</p>
+                                    <a href="#" class="btn">Register</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h2>📋 Tender Notices</h2>
+                            <div class="notice-board">
+                                <div class="notice-item">
+                                    <div class="notice-date">July 30, 2025</div>
+                                    <h3>Laboratory Equipment Procurement</h3>
+                                    <p>Tender for advanced textile testing equipment for Textile Technology department.</p>
+                                    <a href="#" class="btn">View Details</a>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">July 15, 2025</div>
+                                    <h3>Campus Infrastructure Development</h3>
+                                    <p>Tender for hostel renovation and new computer lab setup.</p>
+                                    <a href="#" class="btn">Download</a>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">July 10, 2025</div>
+                                    <h3>Canteen Services Contract</h3>
+                                    <p>Request for proposals for campus canteen management services.</p>
+                                    <a href="#" class="btn">View RFP</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Student Grievance System</h2>
+                        <div class="card">
+                            <h3>📝 Submit Your Grievance</h3>
+                            <p>We are committed to addressing student concerns promptly and fairly. Use our online grievance system to submit your complaints or suggestions.</p>
+                            
+                            <div style="margin-top: 1.5rem;">
+                                <h4>Grievance Categories:</h4>
+                                <ul>
+                                    <li>Academic Issues</li>
+                                    <li>Infrastructure & Facilities</li>
+                                    <li>Library Services</li>
+                                    <li>Hostel Facilities</li>
+                                    <li>Examination Related</li>
+                                    <li>Fee & Financial Issues</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="margin-top: 1.5rem;">
+                                <a href="#" class="btn">Submit Grievance Online</a>
+                                <p style="margin-top: 1rem; font-size: 0.875rem; color: var(--text-light);">
+                                    For urgent matters, contact: grievance@gcetts.ac.in | Phone: 033-26621058
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">AICTE Compliance</h2>
+                        <div class="card">
+                            <h3>🏛️ AICTE EOA Disclosure</h3>
+                            <p>As per AICTE guidelines, all mandatory disclosures and compliance documents are available for public access.</p>
+                            <div style="margin-top: 1rem;">
+                                <a href="#" class="btn">AICTE Centralized Support System</a>
+                                <a href="#" class="btn btn-secondary" style="margin-left: 1rem;">EOA Disclosure Documents</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Gallery Page -->
+        <div class="page fade-in" id="gallery">
+            <section class="section">
+                <div class="container">
+                    <h1 class="section-title">Campus Gallery</h1>
+                    <p style="text-align: center; margin-bottom: 3rem;">Explore our vibrant campus life, facilities, and memorable moments</p>
+                    
+                    <div class="gallery-grid">
+                        <div class="gallery-item" onclick="openLightbox(1)">
+                            <div class="gallery-placeholder">🏛️<br>Main Building</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(2)">
+                            <div class="gallery-placeholder">🧪<br>Laboratory</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(3)">
+                            <div class="gallery-placeholder">📚<br>Library</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(4)">
+                            <div class="gallery-placeholder">👥<br>Students</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(5)">
+                            <div class="gallery-placeholder">🎓<br>Convocation</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(6)">
+                            <div class="gallery-placeholder">🏆<br>Awards</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(7)">
+                            <div class="gallery-placeholder">🎪<br>Events</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(8)">
+                            <div class="gallery-placeholder">🌳<br>Campus</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(9)">
+                            <div class="gallery-placeholder">💻<br>Computer Lab</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(10)">
+                            <div class="gallery-placeholder">🧵<br>Textile Lab</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(11)">
+                            <div class="gallery-placeholder">🎨<br>Design Studio</div>
+                        </div>
+                        <div class="gallery-item" onclick="openLightbox(12)">
+                            <div class="gallery-placeholder">🏃‍♂️<br>Sports</div>
+                        </div>
+                    </div>
+
+                    <!-- Lightbox Modal -->
+                    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+                        <div class="lightbox-content" onclick="event.stopPropagation()">
+                            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+                            <div id="lightbox-image" class="lightbox-image"></div>
+                            <div class="lightbox-caption" id="lightbox-caption"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Research Page -->
+        <div class="page fade-in" id="research">
+            <section class="section">
+                <div class="container">
+                    <h1 class="section-title">Research & Innovation</h1>
+                    <p style="text-align: center; margin-bottom: 3rem;">Driving innovation through cutting-edge research and industry collaboration</p>
+                    
+                    <div class="cards-grid">
+                        <div class="card">
+                            <h2>🔬 Current Research Areas</h2>
+                            <h3>Textile Technology</h3>
+                            <ul>
+                                <li>Sustainable textile manufacturing</li>
+                                <li>Smart textiles and wearable technology</li>
+                                <li>Nano-fiber applications</li>
+                                <li>Eco-friendly dyeing processes</li>
+                            </ul>
+                            <h3>Computer Science & IT</h3>
+                            <ul>
+                                <li>Artificial Intelligence in textile industry</li>
+                                <li>IoT applications for smart manufacturing</li>
+                                <li>Blockchain for supply chain management</li>
+                                <li>Machine learning for quality control</li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <h2>📄 Recent Publications</h2>
+                            <div class="notice-board">
+                                <div class="notice-item">
+                                    <div class="notice-date">July 2025</div>
+                                    <h4>"AI-Driven Quality Control in Textile Manufacturing"</h4>
+                                    <p>Published in International Journal of Textile Engineering</p>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">June 2025</div>
+                                    <h4>"Sustainable Practices in Apparel Production"</h4>
+                                    <p>Presented at Global Textile Conference 2025</p>
+                                </div>
+                                <div class="notice-item">
+                                    <div class="notice-date">May 2025</div>
+                                    <h4>"IoT Applications in Smart Textiles"</h4>
+                                    <p>Published in IEEE Transactions on Industrial Informatics</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h2>🤝 Industry Partnerships</h2>
+                            <h3>Collaboration Partners:</h3>
+                            <ul>
+                                <li><strong>Textile Companies:</strong> Arvind Mills, Welspun Group, Raymond</li>
+                                <li><strong>IT Companies:</strong> TCS, Infosys, Wipro, Cognizant</li>
+                                <li><strong>Research Institutions:</strong> IIT Kharagpur, NIFT, ICAR</li>
+                                <li><strong>Government Bodies:</strong> MSME, Department of Textiles</li>
+                            </ul>
+                            <h3>Collaborative Projects:</h3>
+                            <ul>
+                                <li>Smart textile development with industry partners</li>
+                                <li>AI-based quality assessment systems</li>
+                                <li>Sustainable manufacturing processes</li>
+                                <li>Student exchange and internship programs</li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <h2>🏆 Research Achievements</h2>
+                            <div class="notice-board">
+                                <div class="notice-item">
+                                    <h4>Best Research Paper Award 2025</h4>
+                                    <p>Dr. Amit Das received recognition for sustainable textile research at National Conference</p>
+                                </div>
+                                <div class="notice-item">
+                                    <h4>Patent Filed: Smart Fabric Technology</h4>
+                                    <p>Faculty team filed patent for innovative smart fabric with embedded sensors</p>
+                                </div>
+                                <div class="notice-item">
+                                    <h4>Research Grant: ₹50 Lakhs</h4>
+                                    <p>Received AICTE research grant for AI in textile manufacturing project</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 3rem;">
+                        <h2 class="section-title">Student Research Opportunities</h2>
+                        <div class="cards-grid">
+                            <div class="card">
+                                <h3>🎓 Undergraduate Research Program</h3>
+                                <p>Final year students work on industry-sponsored projects with faculty mentorship. Recent projects include smart textile development, AI-based quality control systems, and sustainable manufacturing processes.</p>
+                            </div>
+                            <div class="card">
+                                <h3>💡 Innovation & Entrepreneurship Cell</h3>
+                                <p>Supporting student startups and innovative ideas through mentorship, funding assistance, and incubation facilities. Several student ventures have been successfully launched.</p>
+                            </div>
+                            <div class="card">
+                                <h3>📚 Research Methodology Training</h3>
+                                <p>Regular workshops on research methodology, technical writing, and presentation skills to prepare students for advanced research careers.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Contact Information</h3>
+                    <p>📍 12, William Carey Road<br>
+                    Serampore, Hooghly<br>
+                    West Bengal 712201</p>
+                    <p>📞 033-26621058, 3156</p>
+                    <p>✉️ <a href="mailto:info@gcetts.ac.in">info@gcetts.ac.in</a></p>
+                </div>
+                
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" data-page="institute">About Institute</a></li>
+                        <li><a href="#" data-page="departments">Academic Programs</a></li>
+                        <li><a href="#" data-page="faculty">Faculty Profiles</a></li>
+                        <li><a href="#" data-page="notices">Notices & Tenders</a></li>
+                        <li><a href="#" data-page="research">Research</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Important Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" target="_blank">AICTE Centralized Support System</a></li>
+                        <li><a href="#" target="_blank">WBJEE Official Website</a></li>
+                        <li><a href="#" target="_blank">Government of West Bengal</a></li>
+                        <li><a href="#" target="_blank">WBUT Official Website</a></li>
+                        <li><a href="#" data-page="notices">EOA Disclosure</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3>Connect With Us</h3>
+                    <p>Follow our latest updates and announcements</p>
+                    <div style="margin-top: 1rem;">
+                        <a href="#" style="margin-right: 1rem;" aria-label="Follow us on Facebook">📘 Facebook</a>
+                        <a href="#" style="margin-right: 1rem;" aria-label="Follow us on Twitter">🐦 Twitter</a>
+                        <a href="#" aria-label="Follow us on LinkedIn">💼 LinkedIn</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Government College of Engineering & Textile Technology, Serampore. All rights reserved.</p>
+                <p>Designed with ❤️ for education excellence | Website designed following WCAG 2.1 AA guidelines</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Styles -->
+    <style>
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            cursor: pointer;
+        }
+
+        .lightbox.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            cursor: default;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .lightbox-image {
+            width: 100%;
+            height: 400px;
+            background: var(--accent-light-blue);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary-navy);
+        }
+
+        .lightbox-caption {
+            color: white;
+            text-align: center;
+            padding: var(--spacing-sm);
+            font-size: 1.125rem;
+        }
+    </style>
+
+    <!-- JavaScript -->
+    <!-- <script>
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                targetPage.classList.add('fade-in');
+                
+                // Update URL hash
+                window.location.hash = pageId;
+                
+                // Close mobile menu
+                navMenu.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Update active navigation link
+        function updateActiveNav(activePageId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === activePageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Add click event listeners to navigation links
+        document.addEventListener('click', (e) => {
+            if (e.target.dataset.page) {
+                e.preventDefault();
+                const pageId = e.target.dataset.page;
+                showPage(pageId);
+                updateActiveNav(pageId);
+            }
+        });
+
+        // Mobile menu toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = navMenu.classList.toggle('active');
+            mobileMenuBtn.setAttribute('aria-expanded', isExpanded);
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('hashchange', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                showPage(hash);
+                updateActiveNav(hash);
+            }
+        });
+
+        // Initialize page based on URL hash
+        window.addEventListener('load', () => {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                showPage(hash);
+                updateActiveNav(hash);
+            } else {
+                showPage('home');
+                updateActiveNav('home');
+            }
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-input');
+        const searchBtn = document.querySelector('.search-btn');
+
+        function performSearch() {
+            const searchTerm = searchInput.value.trim().toLowerCase();
+            if (searchTerm) {
+                // Simple search implementation - highlights matching text
+                const allText = document.querySelectorAll('.page.active p, .page.active h1, .page.active h2, .page.active h3, .page.active li');
+                
+                // Remove previous highlights
+                allText.forEach(element => {
+                    element.innerHTML = element.innerHTML.replace(/<mark[^>]*>([^<]+)<\/mark>/gi, '$1');
+                });
+                
+                // Add new highlights
+                allText.forEach(element => {
+                    if (element.textContent.toLowerCase().includes(searchTerm)) {
+                        const regex = new RegExp(`(${searchTerm})`, 'gi');
+                        element.innerHTML = element.innerHTML.replace(regex, '<mark style="background-color: var(--secondary-gold); color: var(--primary-navy);">$1</mark>');
+                    }
+                });
+                
+                alert(`Search completed for "${searchTerm}". Matching terms are highlighted in gold.`);
+            }
+        }
+
+        searchBtn.addEventListener('click', performSearch);
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Gallery lightbox functionality
+        function openLightbox(imageId) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImage = document.getElementById('lightbox-image');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            
+            // Gallery data
+            const galleryData = {
+                1: { icon: '🏛️', title: 'Main Building', description: 'Historic main building of GCETTS, established in 1908' },
+                2: { icon: '🧪', title: 'Advanced Laboratory', description: 'State-of-the-art research and teaching laboratories' },
+                3: { icon: '📚', title: 'Central Library', description: 'Well-stocked library with digital resources and study spaces' },
+                4: { icon: '👥', title: 'Student Life', description: 'Vibrant student community engaged in various activities' },
+                5: { icon: '🎓', title: 'Convocation Ceremony', description: 'Annual graduation ceremony celebrating student achievements' },
+                6: { icon: '🏆', title: 'Awards & Recognition', description: 'Faculty and student achievements and awards' },
+                7: { icon: '🎪', title: 'Texatech Festival', description: 'Annual technical festival showcasing innovation and talent' },
+                8: { icon: '🌳', title: 'Green Campus', description: 'Beautiful and eco-friendly campus environment' },
+                9: { icon: '💻', title: 'Computer Laboratory', description: 'Modern computer labs with latest technology' },
+                10: { icon: '🧵', title: 'Textile Laboratory', description: 'Specialized textile testing and manufacturing equipment' },
+                11: { icon: '🎨', title: 'Design Studio', description: 'Creative spaces for apparel design and fashion technology' },
+                12: { icon: '🏃‍♂️', title: 'Sports Facilities', description: 'Sports complex and recreational facilities for students' }
+            };
+            
+            const data = galleryData[imageId];
+            if (data) {
+                lightboxImage.innerHTML = `<div style="font-size: 8rem;">${data.icon}</div>`;
+                lightboxCaption.innerHTML = `<h3>${data.title}</h3><p>${data.description}</p>`;
+                lightbox.classList.add('active');
+                
+                // Prevent body scroll
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            
+            // Restore body scroll
+            document.body.style.overflow = 'auto';
+        }
+
+        // Keyboard navigation for accessibility
+        document.addEventListener('keydown', (e) => {
+            // Escape key closes lightbox
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+            
+            // Arrow keys for navigation (future enhancement)
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                // Navigation between pages could be implemented here
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A' && e.target.getAttribute('href')?.startsWith('#')) {
+                e.preventDefault();
+                const targetId = e.target.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+
+        // Form validation and accessibility improvements
+        const inputs = document.querySelectorAll('input, textarea, select');
+        inputs.forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('focused');
+                if (this.value) {
+                    this.parentElement.classList.add('filled');
+                } else {
+                    this.parentElement.classList.remove('filled');
+                }
+            });
+        });
+
+        // Lazy loading for performance (for future image implementation)
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '50px'
+        };
+
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Future: Load actual images here
+                    entry.target.classList.add('loaded');
+                    imageObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all gallery items for lazy loading
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            imageObserver.observe(item);
+        });
+
+        // Performance monitoring
+        window.addEventListener('load', () => {
+            // Monitor page load performance
+            if ('performance' in window) {
+                const loadTime = performance.timing.loadEventEnd - performance.timing.navigationStart;
+                console.log(`Page loaded in ${loadTime}ms`);
+            }
+        });
+
+        // Accessibility improvements
+        // Add ARIA labels dynamically
+        document.querySelectorAll('.card').forEach((card, index) => {
+            card.setAttribute('role', 'article');
+            card.setAttribute('aria-labelledby', `card-title-${index}`);
+            const title = card.querySelector('h2, h3');
+            if (title) {
+                title.id = `card-title-${index}`;
+            }
+        });
+
+        // Enhanced keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            // Tab navigation improvements
+            if (e.key === 'Tab') {
+                // Add visual focus indicators
+                const focusedElement = document.activeElement;
+                focusedElement.classList.add('keyboard-focused');
+                
+                // Remove focus class after a delay
+                setTimeout(() => {
+                    focusedElement.classList.remove('keyboard-focused');
+                }, 3000);
+            }
+        });
+
+        // Print functionality
+        function printPage() {
+            window.print();
+        }
+
+        // Add print button to pages (optional)
+        const printButton = document.createElement('button');
+        printButton.innerHTML = '🖨️ Print Page';
+        printButton.className = 'btn btn-secondary';
+        printButton.onclick = printPage;
+        printButton.style.position = 'fixed';
+        printButton.style.bottom = '20px';
+        printButton.style.right = '20px';
+        printButton.style.zIndex = '99';
+        printButton.setAttribute('aria-label', 'Print current page');
+        document.body.appendChild(printButton);
+
+        // Responsive utilities
+        function checkMobile() {
+            return window.innerWidth <= 768;
+        }
+
+        function checkTablet() {
+            return window.innerWidth > 768 && window.innerWidth <= 1024;
+        }
+
+        // Resize handler for responsive adjustments
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                // Adjust layouts based on screen size
+                if (checkMobile()) {
+                    document.body.classList.add('mobile-view');
+                    document.body.classList.remove('tablet-view', 'desktop-view');
+                } else if (checkTablet()) {
+                    document.body.classList.add('tablet-view');
+                    document.body.classList.remove('mobile-view', 'desktop-view');
+                } else {
+                    document.body.classList.add('desktop-view');
+                    document.body.classList.remove('mobile-view', 'tablet-view');
+                }
+            }, 250);
+        });
+
+        // Initialize responsive classes
+        window.dispatchEvent(new Event('resize'));
+
+        // Cookie consent (basic implementation)
+        function showCookieConsent() {
+            const cookieConsent = document.createElement('div');
+            cookieConsent.innerHTML = `
+                <div style="position: fixed; bottom: 0; left: 0; right: 0; background: var(--primary-navy); color: var(--white); padding: 1rem; z-index: 1001; text-align: center;">
+                    <p style="margin: 0 0 1rem 0;">This website uses cookies to ensure you get the best experience. <a href="#" style="color: var(--secondary-gold);">Learn more</a></p>
+                    <button onclick="acceptCookies()" class="btn" style="margin-right: 1rem;">Accept</button>
+                    <button onclick="dismissCookieConsent()" class="btn btn-secondary">Dismiss</button>
+                </div>
+            `;
+            document.body.appendChild(cookieConsent);
+        }
+
+        function acceptCookies() {
+            localStorage.setItem('cookiesAccepted', 'true');
+            dismissCookieConsent();
+        }
+
+        function dismissCookieConsent() {
+            const cookieConsent = document.querySelector('[style*="position: fixed; bottom: 0"]');
+            if (cookieConsent) {
+                cookieConsent.remove();
+            }
+        }
+
+        // Show cookie consent if not previously accepted
+        if (!localStorage.getItem('cookiesAccepted')) {
+            setTimeout(showCookieConsent, 2000);
+        }
+
+        // Error handling for missing resources
+        window.addEventListener('error', (e) => {
+            console.warn('Resource loading error:', e.target.src || e.target.href);
+        });
+
+        // Service worker registration for offline capability (optional)
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(() => {
+                console.log('Service Worker registered for offline capability');
+            }).catch(() => {
+                console.log('Service Worker registration failed');
+            });
+        }
+
+        // Analytics placeholder (replace with actual analytics code)
+        function trackPageView(pageName) {
+            // Google Analytics or other analytics tracking
+            console.log(`Page view tracked: ${pageName}`);
+        }
+
+        // Track page views when navigating
+        const originalShowPage = showPage;
+        showPage = function(pageId) {
+            originalShowPage(pageId);
+            trackPageView(pageId);
+        };
+
+        // Loading indicator
+        function showLoader() {
+            const loader = document.createElement('div');
+            loader.id = 'page-loader';
+            loader.innerHTML = `
+                <div style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; z-index: 9999;">
+                    <div style="text-align: center;">
+                        <div style="width: 50px; height: 50px; border: 3px solid var(--border-color); border-top: 3px solid var(--primary-navy); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                        <p>Loading...</p>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(loader);
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('page-loader');
+            if (loader) {
+                loader.remove();
+            }
+        }
+
+        // Add spinner animation
+        const spinnerStyle = document.createElement('style');
+        spinnerStyle.textContent = `
+            @keyframes spin {
+                0% { transform: rotate(0deg); }
+                100% { transform: rotate(360deg); }
+            }
+            .keyboard-focused {
+                outline: 3px solid var(--secondary-gold) !important;
+                outline-offset: 2px !important;
+            }
+        `;
+        document.head.appendChild(spinnerStyle);
+
+        // Initialize tooltips for better UX
+        function initTooltips() {
+            const elementsWithTitles = document.querySelectorAll('[title]');
+            elementsWithTitles.forEach(element => {
+                element.addEventListener('mouseenter', function(e) {
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'custom-tooltip';
+                    tooltip.textContent = this.title;
+                    tooltip.style.cssText = `
+                        position: absolute;
+                        background: var(--text-dark);
+                        color: var(--white);
+                        padding: 0.5rem;
+                        border-radius: 4px;
+                        font-size: 0.875rem;
+                        z-index: 1000;
+                        pointer-events: none;
+                        max-width: 200px;
+                    `;
+                    
+                    document.body.appendChild(tooltip);
+                    
+                    const rect = this.getBoundingClientRect();
+                    tooltip.style.left = rect.left + 'px';
+                    tooltip.style.top = (rect.bottom + 5) + 'px';
+                    
+                    // Remove title to prevent default tooltip
+                    this.dataset.originalTitle = this.title;
+                    this.removeAttribute('title');
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    const tooltip = document.querySelector('.custom-tooltip');
+                    if (tooltip) {
+                        tooltip.remove();
+                    }
+                    
+                    // Restore title
+                    if (this.dataset.originalTitle) {
+                        this.title = this.dataset.originalTitle;
+                    }
+                });
+            });
+        }
+
+        // Initialize tooltips after page load
+        window.addEventListener('load', initTooltips);
+
+        // Smooth reveal animations for cards on scroll
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(20px)';
+                    entry.target.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                    
+                    cardObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        // Observe all cards for animation
+        document.querySelectorAll('.card').forEach(card => {
+            cardObserver.observe(card);
+        });
+
+        console.log('GCETTS Website initialized successfully! 🎓');
+    </script> -->
+</body>
+</html>
